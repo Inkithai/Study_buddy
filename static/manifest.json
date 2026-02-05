@@ -1,0 +1,19 @@
+{
+  "name": "Study Buddy",
+  "short_name": "StudyBuddy",
+  "description": "AI-powered study companion that analyzes syllabi and provides learning materials",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0a1a0f",
+  "theme_color": "#10b981",
+  "icons": [
+    {
+      "src": "/static/favicon.ico",
+      "sizes": "any",
+      "type": "image/x-icon"
+    }
+  ],
+  "orientation": "any",
+  "categories": ["education", "productivity"],
+  "lang": "en-US"
+}

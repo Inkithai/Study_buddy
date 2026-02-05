@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <title>Study Buddy - AI Study Companion</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="description" content="AI-powered study companion that analyzes syllabi and provides learning materials">
+  <meta name="theme-color" content="#10b981">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="mobile-web-app-capable" content="yes">
+  <link rel="manifest" href="/static/manifest.json">
+
+  <link rel="stylesheet" href="/static/style.css" />
+  <link rel="icon" href="/static/favicon.ico" type="image/x-icon">
+</head>
+
+<body>
+
+  <!-- DARK MODE TOGGLE (BOTTOM LEFT) -->
+  <button id="themeToggle" class="theme-toggle" title="Toggle theme" aria-label="Toggle dark/light mode">🌙</button>
+
+  <!-- DOWNLOAD PDF BUTTON -->
+  <button id="downloadPdfBtn" class="download-pdf-btn" title="Download as PDF" aria-label="Download results as PDF">
+    ⬇️ PDF
+  </button>
+
+  <div class="layout">
+
+    <!-- LEFT FIXED PANEL -->
+    <aside class="left-panel">
+
+      <!-- BRANDING -->
+      <div class="left-brand">
+        <div class="logo-icon-wrapper">
+          <span class="logo-icon">📚</span>
+        </div>
+        <div class="logo-text-wrapper">
+          <span class="logo-text">STUDY<br>BUDDY</span>
+          <span class="logo-subtitle">AI LEARNING COMPANION</span>
+        </div>
+      </div>
+
+      <!-- INPUT CARD -->
+      <div class="input-card">
+
+        <h3>Enter your syllabus</h3>
+
+        <!-- TEXT INPUT SECTION -->
+        <div class="input-section text-section">
+          <label for="syllabusText" class="sr-only">Enter your syllabus text</label>
+          <textarea id="syllabusText" placeholder="Paste your syllabus text here…" aria-label="Syllabus text input"></textarea>
+
+          <button class="send-btn text-send" onclick="analyzeTextOnly()" title="Analyze text syllabus" aria-label="Analyze text syllabus">
+            ➤
+          </button>
+        </div>
+
+        <!-- FILE INPUT SECTION -->
+        <div class="input-section file-section">
+          <label for="fileInput" class="attach-btn" aria-label="Attach file" title="Attach image or PDF file">📎</label>
+          <input type="file" id="fileInput" accept=".pdf,image/*" hidden aria-label="File upload input"/>
+
+          <span id="attachHint" class="attach-hint">Attach image / PDF (max 50MB)</span>
+
+          <div id="filePreview" class="file-preview hidden" role="status">
+            <span id="fileIcon" aria-hidden="true">📄</span>
+            <span id="fileName">filename.pdf</span>
+            <button onclick="removeFile()" aria-label="Remove file">✕</button>
+          </div>
+
+          <button class="send-btn file-send" onclick="analyzeFileOnly()" title="Analyze file syllabus" aria-label="Analyze file syllabus">
+            ➤
+          </button>
+        </div>
+
+        <!-- YT PLAYLIST TOGGLE (CENTERED BOTTOM) -->
+        <div class="yt-toggle center-bottom">
+          <input type="checkbox" id="ytToggle" checked aria-label="Include YouTube playlists"/>
+          <label for="ytToggle">Add related YT playlists</label>
+        </div>
+
+      </div>
+      <!-- input-card ends -->
+
+      <!-- ✅ AI CREDIT (STAYS IN LEFT PANEL) -->
+      <div class="ai-credit">
+        powered by <span>OpenRouter</span> · <span>OpenAI (gpt-4o-mini)</span>
+      </div>
+
+    </aside>
+    <!-- left-panel ends -->
+
+    <!-- RIGHT RESULTS PANEL -->
+    <main id="result" class="right-panel"></main>
+
+  </div>
+  <!-- layout ends -->
+
+  <!-- ✅ GLOBAL USAGE WARNING (CENTERED ON SCREEN) -->
+  <div class="usage-warning global-warning">
+    please copy text or download pdf before reloading / leaving the site
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="/static/script.js"></script>
+</body>
+
+</html>
